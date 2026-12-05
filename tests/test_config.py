@@ -1,4 +1,4 @@
-from config import load_settings
+from config import MODEL, load_settings
 
 
 def test_reads_api_key_and_serves_frontend_locally() -> None:
@@ -6,7 +6,7 @@ def test_reads_api_key_and_serves_frontend_locally() -> None:
 
     assert settings.anthropic_api_key == "sk-test"
     assert settings.serve_frontend is True
-    assert settings.model == "claude-opus-5-5"
+    assert settings.model == MODEL
 
 
 def test_empty_api_key_is_treated_as_missing() -> None:

@@ -95,7 +95,7 @@ def test_list_messages_returns_most_recent_in_chronological_order() -> None:
 def test_add_exchange_inserts_both_rows_in_one_request() -> None:
     store, seen = store_with(lambda _: httpx.Response(201))
 
-    store.add_exchange(CONV_ID, "q", "a", "claude-opus-5-5")
+    store.add_exchange(CONV_ID, "q", "a", "test-model")
 
     assert len(seen) == 1
     assert seen[0].url.params["columns"] == "conversation_id,role,content,model"
@@ -105,7 +105,7 @@ def test_add_exchange_inserts_both_rows_in_one_request() -> None:
             "conversation_id": str(CONV_ID),
             "role": "assistant",
             "content": "a",
-            "model": "claude-opus-5-5",
+            "model": "test-model",
         },
     ]
 

@@ -8,6 +8,9 @@ from typing import Literal
 
 from dotenv import load_dotenv
 
+# Claude model used by the chat. Change it here only: everything else reads this value.
+MODEL = "claude-sonnet-5-5"
+
 # Hard cap on prompt size: protects the API key's budget from oversized requests.
 MAX_PROMPT_CHARS = 10_000
 # Most recent messages sent to the model as context; bounds cost on long conversations.
@@ -24,8 +27,8 @@ class Settings:
     # Public key (sb_publishable_... or the legacy anon key). Safe to expose to the browser:
     # Row Level Security, not the key, protects the data.
     supabase_publishable_key: str | None = None
-    model: str = "claude-opus-5-5"
-    # Opus 5.5 always thinks, and thinking tokens count toward max_tokens.
+    model: str = MODEL
+    # Sonnet 5.5 thinks by default (adaptive), and thinking tokens count toward max_tokens.
     max_tokens: int = 16_000
     # Chat app: short answers. Raise to "medium"/"high" for harder prompts.
     effort: Effort = "low"

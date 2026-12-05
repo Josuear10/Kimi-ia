@@ -5,7 +5,7 @@ import anthropic
 import httpx
 import pytest
 
-from config import Settings
+from config import MODEL, Settings
 from services.llm import (
     AnthropicChatModel,
     LLMError,
@@ -62,9 +62,9 @@ def test_reply_sends_configured_request_and_returns_text() -> None:
     history = [Turn("user", "Hola"), Turn("assistant", "¡Hola!"), Turn("user", "Saluda")]
 
     assert model.reply(history) == "Hola"
-    assert model.name == "claude-opus-5-5"
+    assert model.name == MODEL
     call = messages.calls[0]
-    assert call["model"] == "claude-opus-5-5"
+    assert call["model"] == MODEL
     assert call["max_tokens"] == SETTINGS.max_tokens
     assert call["output_config"] == {"effort": SETTINGS.effort}
     assert call["messages"] == [
